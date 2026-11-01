@@ -11,7 +11,7 @@ in C++ and builds its intermediate representation with the LLVM 18 C API.
 | Semantic analysis | Rejects undeclared variables and duplicate declarations in the same scope | [`src/analysis.cpp`](src/analysis.cpp) |
 | IR generation | Lowers the AST to LLVM IR and constructs basic blocks | [`src/ir_builder.cpp`](src/ir_builder.cpp) |
 | Optimization | Folds and propagates constants and eliminates common subexpressions and dead code | [`src/optimizer.cpp`](src/optimizer.cpp) |
-| x86 backend | Lowers LLVM IR to x86 assembly with live-range-based register allocation | [`src/backend.cpp`](src/backend.cpp) |
+| x86 backend | Lowers LLVM IR to x86 assembly with liveness-based register allocation | [`src/backend.cpp`](src/backend.cpp) |
 
 The backend allocates values to `ebx`, `ecx`, and `edx`. Function results use
 `eax`, and local variables are stored in a stack frame.
