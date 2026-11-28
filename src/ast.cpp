@@ -26,7 +26,7 @@ astNode *createProg(astNode *ext1, astNode *ext2, astNode *func) {
 }
 
 void freeProg(astNode *node) {
-  assert(node != NULL && node->type == ast_prog);
+  assert(node != nullptr && node->type == ast_prog);
 
   freeExtern(node->prog.ext1);
   freeExtern(node->prog.ext2);
@@ -52,10 +52,10 @@ astNode *createFunc(const char *name, astNode *param, astNode *body) {
 }
 
 void freeFunc(astNode *node) {
-  assert(node != NULL && node->type == ast_func);
+  assert(node != nullptr && node->type == ast_func);
 
   free(node->func.name);
-  if (node->func.param != NULL)
+  if (node->func.param != nullptr)
     freeVar(node->func.param);
 
   freeBlock(node->func.body);
@@ -79,7 +79,7 @@ astNode *createExtern(const char *name) {
 }
 
 void freeExtern(astNode *node) {
-  assert(node != NULL && node->type == ast_extern);
+  assert(node != nullptr && node->type == ast_extern);
 
   free(node->ext.name);
   free(node);
@@ -101,7 +101,7 @@ astNode *createVar(const char *name) {
 }
 
 void freeVar(astNode *node) {
-  assert(node != NULL && node->type == ast_var);
+  assert(node != nullptr && node->type == ast_var);
 
   free(node->var.name);
   free(node);
@@ -120,7 +120,7 @@ astNode *createCnst(int value) {
 }
 
 void freeCnst(astNode *node) {
-  assert(node != NULL);
+  assert(node != nullptr);
   free(node);
 
   return;
@@ -140,7 +140,7 @@ astNode *createRExpr(astNode *lhs, astNode *rhs, rop_type op) {
 }
 
 void freeRExpr(astNode *node) {
-  assert(node != NULL && node->type == ast_rexpr);
+  assert(node != nullptr && node->type == ast_rexpr);
 
   // lhs and rhs can have different node types
   freeNode(node->rexpr.lhs);
@@ -164,7 +164,7 @@ astNode *createBExpr(astNode *lhs, astNode *rhs, op_type op) {
 }
 
 void freeBExpr(astNode *node) {
-  assert(node != NULL && node->type == ast_bexpr);
+  assert(node != nullptr && node->type == ast_bexpr);
 
   // lhs and rhs can have different node types
   freeNode(node->bexpr.lhs);
@@ -188,7 +188,7 @@ astNode *createUExpr(astNode *expr, op_type op) {
 }
 
 void freeUExpr(astNode *node) {
-  assert(node != NULL && node->type == ast_uexpr);
+  assert(node != nullptr && node->type == ast_uexpr);
 
   freeNode(node->uexpr.expr);
   free(node);
@@ -212,11 +212,11 @@ astNode *createCall(const char *name, astNode *param) {
 }
 
 void freeCall(astNode *node) {
-  assert(node != NULL && node->type == ast_stmt);
+  assert(node != nullptr && node->type == ast_stmt);
   assert(node->stmt.type == ast_call);
 
   free(node->stmt.call.name);
-  if (node->stmt.call.param != NULL)
+  if (node->stmt.call.param != nullptr)
     freeNode(node->stmt.call.param);
 
   free(node);
@@ -235,7 +235,7 @@ astNode *createRet(astNode *expr) {
 }
 
 void freeRet(astNode *node) {
-  assert(node != NULL && node->type == ast_stmt);
+  assert(node != nullptr && node->type == ast_stmt);
   assert(node->stmt.type == ast_ret);
 
   freeNode(node->stmt.ret.expr);
@@ -255,7 +255,7 @@ astNode *createBlock(std::vector<astNode *> *stmt_list) {
 }
 
 void freeBlock(astNode *node) {
-  assert(node != NULL && node->type == ast_stmt);
+  assert(node != nullptr && node->type == ast_stmt);
   assert(node->stmt.type == ast_block);
 
   std::vector<astNode *> slist = *(node->stmt.block.stmt_list);
@@ -284,7 +284,7 @@ astNode *createWhile(astNode *cond, astNode *body) {
 }
 
 void freeWhile(astNode *node) {
-  assert(node != NULL && node->type == ast_stmt);
+  assert(node != nullptr && node->type == ast_stmt);
   assert(node->stmt.type == ast_while);
 
   freeNode(node->stmt.whilen.cond);
@@ -308,12 +308,12 @@ astNode *createIf(astNode *cond, astNode *ifbody, astNode *elsebody) {
 }
 
 void freeIf(astNode *node) {
-  assert(node != NULL && node->type == ast_stmt);
+  assert(node != nullptr && node->type == ast_stmt);
   assert(node->stmt.type == ast_if);
 
   freeNode(node->stmt.ifn.cond);
   freeNode(node->stmt.ifn.if_body);
-  if (node->stmt.ifn.else_body != NULL)
+  if (node->stmt.ifn.else_body != nullptr)
     freeNode(node->stmt.ifn.else_body);
 
   free(node);
@@ -334,7 +334,7 @@ astNode *createDecl(const char *name) {
 }
 
 void freeDecl(astNode *node) {
-  assert(node != NULL && node->type == ast_stmt);
+  assert(node != nullptr && node->type == ast_stmt);
   assert(node->stmt.type == ast_decl);
 
   free(node->stmt.decl.name);
@@ -354,7 +354,7 @@ astNode *createAsgn(astNode *lhs, astNode *rhs) {
 }
 
 void freeAsgn(astNode *node) {
-  assert(node != NULL && node->type == ast_stmt);
+  assert(node != nullptr && node->type == ast_stmt);
   assert(node->stmt.type == ast_asgn);
 
   freeVar(node->stmt.asgn.lhs);
@@ -367,7 +367,7 @@ void freeAsgn(astNode *node) {
 /* dispatch by node type when the child's type is not known */
 
 void freeNode(astNode *node) {
-  assert(node != NULL);
+  assert(node != nullptr);
 
   switch (node->type) {
   case ast_prog: {
@@ -415,7 +415,7 @@ void freeNode(astNode *node) {
 
 /* dispatch by statement type */
 void freeStmt(astNode *node) {
-  assert(node != NULL && node->type == ast_stmt);
+  assert(node != nullptr && node->type == ast_stmt);
 
   switch (node->stmt.type) {
   case ast_call:
@@ -447,7 +447,7 @@ void freeStmt(astNode *node) {
 }
 
 void printNode(astNode *node, int n) {
-  assert(node != NULL);
+  assert(node != nullptr);
   char *indent = get_indent_str(n);
 
   switch (node->type) {
@@ -458,7 +458,7 @@ void printNode(astNode *node, int n) {
   }
   case ast_func: {
     printf("%sFunc: %s\n", indent, node->func.name);
-    if (node->func.param != NULL)
+    if (node->func.param != nullptr)
       printNode(node->func.param, n + 1);
 
     printNode(node->func.body, n + 1);
@@ -508,13 +508,13 @@ void printNode(astNode *node, int n) {
 }
 
 void printStmt(astStmt *stmt, int n) {
-  assert(stmt != NULL);
+  assert(stmt != nullptr);
   char *indent = get_indent_str(n);
 
   switch (stmt->type) {
   case ast_call: {
     printf("%sCall: name %s\n", indent, stmt->call.name);
-    if (stmt->call.param != NULL) {
+    if (stmt->call.param != nullptr) {
       printf("%sCall: param\n", indent);
       printNode(stmt->call.param, n + 1);
     }
@@ -547,7 +547,7 @@ void printStmt(astStmt *stmt, int n) {
     printNode(stmt->ifn.cond, n + 1);
     printf("%sIf: body\n", indent);
     printNode(stmt->ifn.if_body, n + 1);
-    if (stmt->ifn.else_body != NULL) {
+    if (stmt->ifn.else_body != nullptr) {
       printf("%sElse: body\n", indent);
       printNode(stmt->ifn.else_body, n + 1);
     }

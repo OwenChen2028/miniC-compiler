@@ -162,7 +162,7 @@ LLVMValueRef genIRExpr(astNode *);
 
 LLVMBasicBlockRef genIRStmt(astStmt *stmt, LLVMBasicBlockRef startBB) {
   if (!stmt)
-    return NULL;
+    return nullptr;
 
   switch (stmt->type) {
   case ast_asgn: {
@@ -253,12 +253,12 @@ LLVMBasicBlockRef genIRStmt(astStmt *stmt, LLVMBasicBlockRef startBB) {
     return startBB;
   }
 
-  return NULL;
+  return nullptr;
 }
 
 LLVMValueRef genIRExpr(astNode *node) {
   if (!node)
-    return NULL;
+    return nullptr;
 
   switch (node->type) {
   case ast_cnst:
@@ -286,10 +286,10 @@ LLVMValueRef genIRExpr(astNode *node) {
     case mul:
       return LLVMBuildMul(builder, lhs, rhs, "");
     case uminus:
-      return NULL;
+      return nullptr;
     }
 
-    return NULL;
+    return nullptr;
   }
 
   case ast_rexpr: {
@@ -311,18 +311,18 @@ LLVMValueRef genIRExpr(astNode *node) {
       return LLVMBuildICmp(builder, LLVMIntNE, lhs, rhs, "");
     }
 
-    return NULL;
+    return nullptr;
   }
 
   case ast_stmt: { // must be read call
-    LLVMTypeRef type = LLVMFunctionType(LLVMInt32Type(), NULL, 0, 0);
-    return LLVMBuildCall2(builder, type, read_func, NULL, 0, "");
+    LLVMTypeRef type = LLVMFunctionType(LLVMInt32Type(), nullptr, 0, 0);
+    return LLVMBuildCall2(builder, type, read_func, nullptr, 0, "");
   }
   default:
-    return NULL;
+    return nullptr;
   }
 
-  return NULL;
+  return nullptr;
 }
 
 std::unordered_set<LLVMBasicBlockRef> visitedBB;
@@ -368,14 +368,14 @@ void build_ir(astNode *root) {
   LLVMTypeRef print_type = LLVMFunctionType(LLVMVoidType(), print_params, 1, 0);
   print_func = LLVMAddFunction(module, "print", print_type);
 
-  LLVMTypeRef read_type = LLVMFunctionType(LLVMInt32Type(), NULL, 0, 0);
+  LLVMTypeRef read_type = LLVMFunctionType(LLVMInt32Type(), nullptr, 0, 0);
   read_func = LLVMAddFunction(module, "read", read_type);
 
   astNode *node = root->prog.func;
 
   LLVMTypeRef func_params[] = {LLVMInt32Type()};
   LLVMTypeRef func_type =
-      LLVMFunctionType(LLVMInt32Type(), node->func.param ? func_params : NULL,
+      LLVMFunctionType(LLVMInt32Type(), node->func.param ? func_params : nullptr,
                        node->func.param ? 1 : 0, 0);
   func = LLVMAddFunction(module, node->func.name, func_type);
 

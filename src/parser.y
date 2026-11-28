@@ -62,7 +62,7 @@ printDec : EXTERN VOID PRINT '(' INT ')' ';' { $$ = createExtern("print"); }
 readDec : EXTERN INT READ '(' ')' ';' { $$ = createExtern("read"); }
 
 funcDec : INT NAME '(' ')' block {
-  $$ = createFunc($2, NULL, $5);
+  $$ = createFunc($2, nullptr, $5);
   free($2);
 }
         | INT NAME '(' INT NAME ')' block {

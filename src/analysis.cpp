@@ -38,10 +38,10 @@ void analysis_walk_nodes(astNode *node) {
     break;
 
   case ast_var: {
-    int found = 0;
+    bool found = false;
     for (int i = (int)symbol_tables.size() - 1; i >= 0; i--) {
       if (symbol_tables[i].find(node->var.name) != symbol_tables[i].end()) {
-        found = 1;
+        found = true;
         break;
       }
     }

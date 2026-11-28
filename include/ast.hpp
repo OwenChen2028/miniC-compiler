@@ -62,7 +62,7 @@ typedef struct {
 typedef struct {
   char *name; // name of the function
   astNode
-      *param; // parameter, possibly NULL if the function doesn't take a param
+      *param; // parameter, possibly nullptr if the function doesn't take a param
   astNode *body; // function body
 } astFunc;
 
@@ -98,7 +98,7 @@ typedef struct {
 /* structs for different statement types */
 typedef struct {
   char *name;
-  astNode *param; // For read function this field will be NULL
+  astNode *param; // For read function this field will be nullptr
 } astCall;
 
 typedef struct {
@@ -117,7 +117,7 @@ typedef struct {
 typedef struct {
   astNode *cond;
   astNode *if_body;
-  astNode *else_body; // possibly NULL
+  astNode *else_body; // possibly nullptr
 } astIf;
 
 typedef struct {
@@ -178,11 +178,11 @@ other create functions these functions return
 a astNode*.
 */
 
-astNode *createCall(const char *name, astNode *param = NULL);
+astNode *createCall(const char *name, astNode *param = nullptr);
 astNode *createRet(astNode *expr);
 astNode *createBlock(std::vector<astNode *> *stmt_list);
 astNode *createWhile(astNode *cond, astNode *body);
-astNode *createIf(astNode *cond, astNode *if_body, astNode *else_body = NULL);
+astNode *createIf(astNode *cond, astNode *if_body, astNode *else_body = nullptr);
 astNode *createDecl(const char *decl);
 astNode *createAsgn(astNode *lhs, astNode *rhs);
 

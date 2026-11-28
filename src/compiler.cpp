@@ -17,11 +17,11 @@ extern FILE *yyin;
 extern void yylex_destroy();
 
 int main(int argc, char *argv[]) {
-  FILE *input_fp = NULL;
+  FILE *input_fp = nullptr;
   if (argc >= 2) {
     yyin = fopen(argv[1], "r");
 
-    if (yyin == NULL) {
+    if (yyin == nullptr) {
       fprintf(stderr, "Error: failed to open input.\n");
       return 1;
     }
@@ -50,7 +50,7 @@ int main(int argc, char *argv[]) {
         // LLVMDumpModule(module);
         if (argc >= 3) {
           out_fp = fopen(argv[2], "w");
-          if (out_fp == NULL) {
+          if (out_fp == nullptr) {
             fprintf(stderr, "Error: failed to open output.\n");
             result = 1;
             break;
@@ -73,7 +73,7 @@ int main(int argc, char *argv[]) {
   yylex_destroy();
   if (root) {
     freeNode(root);
-    root = NULL;
+    root = nullptr;
   }
   if (module)
     LLVMDisposeModule(module);

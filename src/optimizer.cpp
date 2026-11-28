@@ -1,10 +1,12 @@
 #include "optimizer.hpp"
+#include <functional>
 #include <llvm-c/Core.h>
 #include <llvm-c/Types.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <unordered_map>
 #include <unordered_set>
+#include <utility>
 #include <vector>
 
 struct subexpr {
@@ -23,7 +25,7 @@ struct subexprHash {
   size_t operator()(const subexpr &s) const {
     size_t hash = s.opcode;
     for (LLVMValueRef ref : s.operands)
-      hash += (size_t)ref;
+      hash += std::hash<LLVMValueRef>{}(ref);
     return hash;
   }
 };
@@ -52,14 +54,14 @@ void doCommonSubexprElim(LLVMBasicBlockRef bb) {
       if (!LLVMIsALoadInst(instruction)) {
         LLVMReplaceAllUsesWith(instruction, prev->second);
       } else {
-        int safe = 1;
+        bool safe = true;
         for (LLVMValueRef instr = LLVMGetNextInstruction(prev->second); instr;
              instr = LLVMGetNextInstruction(instr)) {
           if (instr == instruction)
             break;
           if (LLVMIsAStoreInst(instr)) {
             if (LLVMGetOperand(instr, 1) == LLVMGetOperand(instruction, 0)) {
-              safe = 0;
+              safe = false;
               break;
             }
           }
@@ -75,10 +77,10 @@ void doCommonSubexprElim(LLVMBasicBlockRef bb) {
 }
 
 void doDeadCodeElim(LLVMBasicBlockRef bb) {
-  int changed;
+  bool changed;
 
   do {
-    changed = 0;
+    changed = false;
 
     for (LLVMValueRef instruction = LLVMGetFirstInstruction(bb); instruction;) {
       LLVMValueRef nextInstr = LLVMGetNextInstruction(instruction);
@@ -91,9 +93,9 @@ void doDeadCodeElim(LLVMBasicBlockRef bb) {
       }
 
       LLVMUseRef firstUse = LLVMGetFirstUse(instruction);
-      if (firstUse == NULL) {
+      if (firstUse == nullptr) {
         LLVMInstructionEraseFromParent(instruction);
-        changed = 1;
+        changed = true;
       }
 
       instruction = nextInstr;
@@ -221,9 +223,9 @@ int doConstantPropagation(LLVMModuleRef module) {
     }
   }
 
-  int changed;
+  bool changed;
   do {
-    changed = 0;
+    changed = false;
 
     for (LLVMValueRef function = LLVMGetFirstFunction(module); function;
          function = LLVMGetNextFunction(function)) {
@@ -246,7 +248,7 @@ int doConstantPropagation(LLVMModuleRef module) {
         out[basicBlock].insert(inMinusKill.begin(), inMinusKill.end());
 
         if (out[basicBlock] != oldOut)
-          changed = 1;
+          changed = true;
       }
     }
   } while (changed);
@@ -281,13 +283,13 @@ int doConstantPropagation(LLVMModuleRef module) {
               writes.insert(instr);
 
           if (!writes.empty()) {
-            int flag = 1;
+            bool flag = true;
             LLVMValueRef firstVal = LLVMGetOperand(*(writes.begin()), 0);
 
             for (auto iter = writes.begin(); iter != writes.end(); ++iter) {
               LLVMValueRef oper = LLVMGetOperand(*iter, 0);
               if (!LLVMIsConstant(oper) || oper != firstVal) {
-                flag = 0;
+                flag = false;
                 break;
               }
             }

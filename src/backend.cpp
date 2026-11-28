@@ -78,7 +78,7 @@ LLVMValueRef find_spill(LLVMValueRef instr) {
         return v;
     }
   }
-  return NULL;
+  return nullptr;
 }
 
 void alloc_registers(LLVMValueRef function) {
@@ -138,7 +138,7 @@ void alloc_registers(LLVMValueRef function) {
             available.erase(reg);
           } else {
             LLVMValueRef v = find_spill(instr);
-            if (v != NULL) {
+            if (v != nullptr) {
               if (compare_instr(instr, v)) { // spill the later last use
                 reg_map[instr] = nullreg;
               } else {
@@ -198,7 +198,7 @@ void getOffsetMap(LLVMValueRef function) {
   localMem = 4;
   offset_map.clear();
 
-  LLVMValueRef param = NULL;
+  LLVMValueRef param = nullptr;
   if (LLVMCountParams(function) > 0) {
     param = LLVMGetParam(function, 0);
     offset_map[param] = 8;
@@ -236,7 +236,7 @@ const char *reg_to_str(Register reg) {
     return "edx";
   default:
     assert(false);
-    return NULL;
+    return nullptr;
   }
 }
 
@@ -244,7 +244,7 @@ void generate_code(LLVMModuleRef module) {
   for (LLVMValueRef function = LLVMGetFirstFunction(module); function;
        function = LLVMGetNextFunction(function)) {
 
-    if (LLVMGetFirstBasicBlock(function) == NULL)
+    if (LLVMGetFirstBasicBlock(function) == nullptr)
       continue;
 
     alloc_registers(function);
@@ -433,13 +433,13 @@ void generate_code(LLVMModuleRef module) {
         case LLVMSub:
         case LLVMMul: {
           Register r = eax;
-          int spill_flag = 0;
+          bool spill_flag = false;
           auto reg = reg_map.find(instr);
           assert(reg != reg_map.end());
           if (reg->second != nullreg)
             r = reg->second;
           else
-            spill_flag = 1;
+            spill_flag = true;
 
           LLVMValueRef operA = LLVMGetOperand(instr, 0);
           if (LLVMIsAConstantInt(operA)) {
