@@ -450,7 +450,7 @@ void freeStmt(astNode *node) {
   }
 }
 
-void printNode(astNode *node, int n) {
+void printNode(const astNode *node, int n) {
   assert(node != nullptr);
   char *indent = get_indent_str(n);
 
@@ -470,7 +470,7 @@ void printNode(astNode *node, int n) {
   }
   case ast_stmt: {
     printf("%sStmt: \n", indent);
-    astStmt &stmt = node->stmt;
+    const astStmt &stmt = node->stmt;
     printStmt(&stmt, n + 1);
     break;
   }
@@ -511,7 +511,7 @@ void printNode(astNode *node, int n) {
   free(indent);
 }
 
-void printStmt(astStmt *stmt, int n) {
+void printStmt(const astStmt *stmt, int n) {
   assert(stmt != nullptr);
   char *indent = get_indent_str(n);
 
@@ -531,8 +531,8 @@ void printStmt(astStmt *stmt, int n) {
   }
   case ast_block: {
     printf("%sBlock:\n", indent);
-    std::vector<astNode *> &slist = *(stmt->block.stmt_list);
-    std::vector<astNode *>::iterator it = slist.begin();
+    const std::vector<astNode *> &slist = *(stmt->block.stmt_list);
+    std::vector<astNode *>::const_iterator it = slist.begin();
     while (it != slist.end()) {
       printNode(*it, n + 1);
       it++;

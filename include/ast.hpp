@@ -218,7 +218,7 @@ void freeStmt(astNode *);
 /* Function to print astNode and astStmt. The second parameter is to beautify
  * the output.*/
 
-void printNode(astNode *, int indent = 0);
-void printStmt(astStmt *, int indent = 0);
+void printNode(const astNode *, int indent = 0);
+void printStmt(const astStmt *, int indent = 0);
 
 #endif
