@@ -258,7 +258,7 @@ void freeBlock(astNode *node) {
   assert(node != nullptr && node->type == ast_stmt);
   assert(node->stmt.type == ast_block);
 
-  std::vector<astNode *> slist = *(node->stmt.block.stmt_list);
+  std::vector<astNode *> &slist = *(node->stmt.block.stmt_list);
   std::vector<astNode *>::iterator it = slist.begin();
 
   while (it != slist.end()) {

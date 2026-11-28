@@ -4,6 +4,8 @@
 #include <unordered_set>
 #include <vector>
 
+namespace {
+
 std::vector<std::unordered_set<std::string>> symbol_tables;
 AnalysisError error_code = AnalysisError::None;
 
@@ -126,6 +128,8 @@ void analysis_walk_stmt(astStmt *stmt) {
     break;
   }
 }
+
+} // namespace
 
 AnalysisError semantic_analysis(astNode *root) {
   symbol_tables.clear();
