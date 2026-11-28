@@ -5,12 +5,12 @@
 #include <vector>
 
 std::vector<std::unordered_set<std::string>> symbol_tables;
-int error_code = 0;
+AnalysisError error_code = AnalysisError::None;
 
 void analysis_walk_stmt(astStmt *);
 
 void analysis_walk_nodes(astNode *node) {
-  if (!node || error_code)
+  if (!node || error_code != AnalysisError::None)
     return;
 
   switch (node->type) {
@@ -27,7 +27,7 @@ void analysis_walk_nodes(astNode *node) {
     if (node->func.body->stmt.block.stmt_list) {
       for (astNode *n : *node->func.body->stmt.block.stmt_list) {
         analysis_walk_nodes(n);
-        if (error_code)
+        if (error_code != AnalysisError::None)
           break;
       }
     }
@@ -46,7 +46,7 @@ void analysis_walk_nodes(astNode *node) {
       }
     }
     if (!found) {
-      error_code = 1;
+      error_code = AnalysisError::UndeclaredVariable;
       return;
     }
     break;
@@ -76,7 +76,7 @@ void analysis_walk_nodes(astNode *node) {
 }
 
 void analysis_walk_stmt(astStmt *stmt) {
-  if (!stmt || error_code)
+  if (!stmt || error_code != AnalysisError::None)
     return;
 
   switch (stmt->type) {
@@ -93,7 +93,7 @@ void analysis_walk_stmt(astStmt *stmt) {
     if (stmt->block.stmt_list) {
       for (astNode *n : *stmt->block.stmt_list) {
         analysis_walk_nodes(n);
-        if (error_code)
+        if (error_code != AnalysisError::None)
           break;
       }
     }
@@ -119,7 +119,7 @@ void analysis_walk_stmt(astStmt *stmt) {
   case ast_decl:
     if (symbol_tables.back().find(stmt->decl.name) !=
         symbol_tables.back().end()) {
-      error_code = 2;
+      error_code = AnalysisError::DuplicateDeclaration;
       return;
     }
     symbol_tables.back().insert(stmt->decl.name);
@@ -127,14 +127,9 @@ void analysis_walk_stmt(astStmt *stmt) {
   }
 }
 
-/*
-0 - no errors found
-1 - variable used before declaration
-2 - variable declared twice in one scope
-*/
-int semantic_analysis(astNode *root) {
+AnalysisError semantic_analysis(astNode *root) {
   symbol_tables.clear();
-  error_code = 0;
+  error_code = AnalysisError::None;
   analysis_walk_nodes(root);
   return error_code;
 }

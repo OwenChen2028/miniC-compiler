@@ -34,9 +34,10 @@ int main(int argc, char *argv[]) {
       fprintf(stderr, "Error: AST root is NULL.\n");
       result = 1;
     } else {
-      result = semantic_analysis(root);
-      switch (result) {
-      case 0:
+      const AnalysisError analysis_error = semantic_analysis(root);
+      result = static_cast<int>(analysis_error);
+      switch (analysis_error) {
+      case AnalysisError::None:
         // printNode(root);
         build_ir(root);
         if (!module) {
@@ -59,10 +60,10 @@ int main(int argc, char *argv[]) {
         }
         generate_code(module);
         break;
-      case 1:
+      case AnalysisError::UndeclaredVariable:
         printf("Variable used before declaration.\n");
         break;
-      case 2:
+      case AnalysisError::DuplicateDeclaration:
         printf("Variable declared twice in one scope.\n");
         break;
       }
