@@ -9,13 +9,15 @@
 #include <unordered_set>
 #include <vector>
 
+LLVMModuleRef module;
+
+namespace {
+
 std::vector<std::unordered_map<std::string, std::string>> renamings;
 std::unordered_map<std::string, int> var_counter;
 
 std::unordered_set<std::string> var_set;
 std::unordered_map<std::string, LLVMValueRef> var_map;
-
-LLVMModuleRef module;
 
 LLVMValueRef func;
 LLVMValueRef print_func;
@@ -358,6 +360,8 @@ void rmUnreachableBB() {
   }
 }
 
+} // namespace
+
 void build_ir(astNode *root) {
   preprocess(root);
 
@@ -385,7 +389,7 @@ void build_ir(astNode *root) {
   LLVMPositionBuilderAtEnd(builder, entryBB);
 
   var_map.clear();
-  for (std::string var_name : var_set) { // includes func param
+  for (const std::string &var_name : var_set) { // includes func param
     LLVMValueRef alloc_stmt =
         LLVMBuildAlloca(builder, LLVMInt32Type(), var_name.c_str());
     var_map[var_name] = alloc_stmt;

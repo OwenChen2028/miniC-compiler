@@ -4,6 +4,8 @@
 #include <stdlib.h>
 #include <string.h>
 
+namespace {
+
 /* local helper functions */
 char *get_indent_str(int n) {
   char *ret = (char *)calloc(n + 1, sizeof(char));
@@ -11,6 +13,8 @@ char *get_indent_str(int n) {
     ret[i] = ' ';
   return ret;
 }
+
+} // namespace
 
 /* create and free functions for ast_prog */
 astNode *createProg(astNode *ext1, astNode *ext2, astNode *func) {
@@ -466,7 +470,7 @@ void printNode(astNode *node, int n) {
   }
   case ast_stmt: {
     printf("%sStmt: \n", indent);
-    astStmt stmt = node->stmt;
+    astStmt &stmt = node->stmt;
     printStmt(&stmt, n + 1);
     break;
   }
@@ -527,7 +531,7 @@ void printStmt(astStmt *stmt, int n) {
   }
   case ast_block: {
     printf("%sBlock:\n", indent);
-    std::vector<astNode *> slist = *(stmt->block.stmt_list);
+    std::vector<astNode *> &slist = *(stmt->block.stmt_list);
     std::vector<astNode *>::iterator it = slist.begin();
     while (it != slist.end()) {
       printNode(*it, n + 1);

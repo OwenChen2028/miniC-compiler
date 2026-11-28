@@ -9,6 +9,8 @@
 #include <utility>
 #include <vector>
 
+namespace {
+
 struct subexpr {
   LLVMOpcode opcode;
   std::vector<LLVMValueRef> operands;
@@ -313,6 +315,8 @@ int doConstantPropagation(LLVMModuleRef module) {
 
   return replaces;
 }
+
+} // namespace
 
 void optimize_ir(LLVMModuleRef module) {
   for (LLVMValueRef function = LLVMGetFirstFunction(module); function;

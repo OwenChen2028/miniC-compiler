@@ -7,7 +7,12 @@
 #include <string>
 #include <unordered_map>
 #include <unordered_set>
+#include <utility>
 #include <vector>
+
+FILE *out_fp;
+
+namespace {
 
 std::unordered_map<LLVMValueRef, Register> reg_map;
 
@@ -15,8 +20,6 @@ std::unordered_map<LLVMValueRef, int> inst_index;
 std::unordered_map<LLVMValueRef, std::pair<int, int>> live_range;
 
 std::vector<LLVMValueRef> sorted_list;
-
-FILE *out_fp;
 
 [[noreturn]] void unsupported_opcode(LLVMOpcode opcode) {
   fprintf(stderr, "Error: unsupported LLVM opcode %d.\n", (int)opcode);
@@ -239,6 +242,8 @@ const char *reg_to_str(Register reg) {
     return nullptr;
   }
 }
+
+} // namespace
 
 void generate_code(LLVMModuleRef module) {
   for (LLVMValueRef function = LLVMGetFirstFunction(module); function;
